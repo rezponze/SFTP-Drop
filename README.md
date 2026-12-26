@@ -1,3 +1,5 @@
+![SFTP Drop showing local files on the left, server files on the right and transfer progress below](docs/screenshot.png)
+
 # SFTP Drop
 
 A small macOS app to connect to a server over SSH and drag files between it and your laptop.
