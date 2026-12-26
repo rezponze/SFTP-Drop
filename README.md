@@ -9,9 +9,9 @@ npm install
 npm start
 ```
 
-Build a `.dmg`: `npm run dist` → `dist/SFTP Drop-1.0.0-arm64.dmg` (Apple Silicon, unsigned).
+Build a `.dmg`: `npm run dist` → `dist/SFTP Drop-1.0.0-arm64.dmg` (Apple Silicon, ad-hoc signed).
 
-Because the app isn't signed with an Apple Developer ID, a copy downloaded on another Mac
+Because the app isn't signed with an Apple Developer ID or notarized, a copy downloaded on another Mac
 will be blocked the first time. Open it once, then go to **System Settings → Privacy & Security**
 and click **Open Anyway**. Copies built on your own Mac open normally.
 
