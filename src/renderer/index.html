@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'" />
+  <title>SFTP Drop</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="titlebar">
+    <div class="brand">SFTP Drop</div>
+    <div id="status" class="status">Not connected</div>
+    <button id="btnDisconnect" class="ghost hidden">Disconnect</button>
+  </header>
+
+  <!-- Connect screen -->
+  <main id="connectView" class="connect">
+    <aside class="profiles">
+      <h3>Saved servers</h3>
+      <ul id="profileList"></ul>
+      <p class="hint">Passwords and passphrases are never saved.</p>
+    </aside>
+
+    <form id="connectForm" class="card" autocomplete="off">
+      <h2>Connect to a server</h2>
+      <div class="row">
+        <label class="grow">Host<input id="host" required placeholder="example.com or 10.0.0.5" /></label>
+        <label class="port">Port<input id="port" type="number" value="22" min="1" max="65535" /></label>
+      </div>
+      <label>Username<input id="username" required placeholder="ubuntu" /></label>
+
+      <div class="seg" role="tablist">
+        <button type="button" data-auth="password" class="active">Password</button>
+        <button type="button" data-auth="key">Key / certificate</button>
+        <button type="button" data-auth="agent">SSH agent</button>
+      </div>
+
+      <div data-panel="password">
+        <label>Password<input id="password" type="password" /></label>
+      </div>
+      <div data-panel="key" class="hidden">
+        <label>Private key file
+          <div class="row">
+            <input id="keyPath" class="grow" placeholder="~/.ssh/id_ed25519" />
+            <button type="button" id="btnPickKey" class="ghost">Browse…</button>
+          </div>
+        </label>
+        <label>Passphrase (if the key has one)<input id="passphrase" type="password" /></label>
+      </div>
+      <div data-panel="agent" class="hidden">
+        <p class="hint">Uses the keys already loaded in your macOS SSH agent (<code>ssh-add</code>).</p>
+      </div>
+
+      <div class="row actions">
+        <label class="check"><input id="saveProfile" type="checkbox" /> Save as</label>
+        <input id="profileName" class="grow" placeholder="Profile name" />
+      </div>
+      <div id="connectError" class="error hidden"></div>
+      <button id="btnConnect" type="submit" class="primary">Connect</button>
+    </form>
+  </main>
+
+  <!-- File browser -->
+  <main id="browserView" class="browser hidden">
+    <section class="pane" id="localPane">
+      <div class="pane-head">
+        <span class="pane-title">💻 This Mac</span>
+        <div class="tools">
+          <button data-act="up" title="Up one level">↑</button>
+          <button data-act="refresh" title="Refresh">⟳</button>
+          <button data-act="mkdir" title="New folder">＋📁</button>
+          <button data-act="choose" title="Choose folder…">…</button>
+        </div>
+      </div>
+      <input class="path" spellcheck="false" />
+      <div class="list-head"><span>Name</span><span>Size</span><span>Modified</span></div>
+      <div class="list" tabindex="0"></div>
+    </section>
+
+    <section class="pane" id="remotePane">
+      <div class="pane-head">
+        <span class="pane-title">🖥️ <span id="remoteTitle">Server</span></span>
+        <div class="tools">
+          <button data-act="up" title="Up one level">↑</button>
+          <button data-act="refresh" title="Refresh">⟳</button>
+          <button data-act="mkdir" title="New folder">＋📁</button>
+          <button data-act="download" title="Download selection to the left folder">⬇︎ Download</button>
+        </div>
+      </div>
+      <input class="path" spellcheck="false" />
+      <div class="list-head"><span>Name</span><span>Size</span><span>Modified</span></div>
+      <div class="list" tabindex="0"></div>
+    </section>
+
+    <section class="transfers">
+      <div class="transfers-head">
+        <span>Transfers</span>
+        <button id="btnClearTransfers" class="ghost small">Clear finished</button>
+      </div>
+      <ul id="transferList"></ul>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <form class="card" id="modalForm">
+      <h3 id="modalTitle"></h3>
+      <input id="modalInput" />
+      <div class="row end">
+        <button type="button" id="modalCancel" class="ghost">Cancel</button>
+        <button type="submit" class="primary">OK</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
